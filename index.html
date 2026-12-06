@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>医学信息学与癌症 · 用数据把窗口往前挪</title>
+<meta name="description" content="从一次平扫 CT 到一台手术、一次放疗：医学信息学正在改写癌症的发现与治疗方式。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#05070c" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-dot"></span>
+    <span class="brand-text">医学信息学 <em>×</em> 癌症</span>
+  </a>
+  <nav class="nav-links" aria-label="章节导航">
+    <a href="#what">癌症</a>
+    <a href="#pipeline">治疗路径</a>
+    <a href="#screening">筛查</a>
+    <a href="#surgery">手术</a>
+    <a href="#radio">放疗</a>
+    <a href="#journey">路径</a>
+    <a href="#limits">边界</a>
+    <a href="#sandbox">沙盘</a>
+    <a href="#tools">工具</a>
+  </nav>
+  <button class="icon-btn" id="deck-btn" aria-label="进入演示模式" title="演示模式（按 P）">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 5h18v11H3zM8 20h8M12 16v4"/></svg>
+  </button>
+  <button class="theme-btn" id="theme-btn" aria-label="切换主题" title="切换明暗">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg>
+  </button>
+  <div class="scroll-progress" id="scroll-progress"></div>
+</header>
+
+<div class="deck-hud" id="deck-hud" aria-hidden="true">
+  <span id="deck-page">01 / 07</span>
+  <span class="deck-tip">↑ ↓ / 空格 翻页 · Esc 退出</span>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <p class="eyebrow reveal">MEDICAL INFORMATICS / ONCOLOGY</p>
+    <h1 class="hero-title">
+      <span class="line">癌症不是一场</span>
+      <span class="line">突如其来的失败，</span>
+      <span class="line accent">而是一次次错过窗口。</span>
+    </h1>
+    <p class="hero-sub reveal">
+      医学信息学做的事，说到底是把窗口往前挪：<br />
+      让早期病灶在既有影像里被看见，让刀口更准，让放疗计划从“几周”压到“几十分钟”。
+    </p>
+
+    <div class="hero-stats" data-reveal>
+      <div class="stat">
+        <b class="count" data-to="80" data-suffix="%">0%</b>
+        <span>规范防癌筛查可避免的死亡<sup class="cite" data-ref="1">[1]</sup><br /><i>乳腺癌 / 宫颈癌 / 结直肠癌 / 肺癌 / 前列腺癌</i></span>
+      </div>
+      <div class="stat">
+        <b class="count" data-to="30" data-suffix="万+">0</b>
+        <span>GRAPE 胃癌筛查前瞻性验证人群<sup class="cite" data-ref="2">[2]</sup><br /><i>高危者胃镜后检出率 21%</i></span>
+      </div>
+      <div class="stat">
+        <b class="count" data-to="24.7" data-decimals="1" data-suffix=" 分">0</b>
+        <span>乳腺癌 All-in-One 放疗<sup class="cite" data-ref="4">[4]</sup><br /><i>从模拟定位到首次治疗</i></span>
+      </div>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true"><span></span>向下滚动</div>
+  </section>
+
+  <!-- ============ 01 癌症 ============ -->
+  <section class="section" id="what">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>先把它说准：癌症是什么</h2>
+      <p class="sec-lead">
+        癌症不是一种病，而是一大类疾病的统称。本质是细胞内基因变异不断累积，
+        出现失控性异常增殖，并可能侵犯周围组织、通过淋巴与血液扩散到远处。
+        它已是全球第二大死因（第一位是心血管疾病）——但相当一部分癌症，是可防、可治的。
+      </p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="stage-rail" aria-hidden="true"></div>
+      <button class="stage-item is-active" data-stage="1">
+        <span class="stage-pill">I 期 · 早期</span>
+        <span class="stage-desc">肿瘤较小，无淋巴结与远处转移（如 T1N0M0）</span>
+        <span class="stage-treat">以根治为目标 · 局部治疗为主</span>
+      </button>
+      <button class="stage-item" data-stage="2">
+        <span class="stage-pill">II 期 · 中期偏早</span>
+        <span class="stage-desc">肿瘤稍大或开始局部侵犯，通常仍无转移</span>
+        <span class="stage-treat">多学科协作 · 争取根治</span>
+      </button>
+      <button class="stage-item" data-stage="3">
+        <span class="stage-pill">III 期 · 局部晚期</span>
+        <span class="stage-desc">侵犯周围组织，或出现区域淋巴结转移，无远处转移</span>
+        <span class="stage-treat">新辅助治疗 + 手术</span>
+      </button>
+      <button class="stage-item" data-stage="4">
+        <span class="stage-pill">IV 期 · 晚期</span>
+        <span class="stage-desc">已远处转移（M1），扩散至肺、肝、骨、脑等</span>
+        <span class="stage-treat">全身治疗为主 · 追求长期控制</span>
+      </button>
+    </div>
+
+    <div class="stage-detail" id="stage-detail" aria-live="polite">
+      <h3>I 期：窗口最大的位置</h3>
+      <p>
+        影像上往往只是一个结节或一处增厚。此时手术切除有可能实现治愈——
+        前提是它先被看见。绝大多数癌症的预后差异，就分叉在这个“看见”上。
+      </p>
+    </div>
+
+    <!-- TNM 交互器 -->
+    <div class="tnm" data-reveal>
+      <div class="tnm-head">
+        <h3>动手拼一次：TNM → 分期</h3>
+        <p>选三个参数，看它落到哪一期、主流思路是什么、信息学能插在哪一步。</p>
+      </div>
+
+      <div class="tnm-controls">
+        <div class="tnm-group">
+          <span class="tnm-label">T · 肿瘤</span>
+          <div class="seg" data-group="T">
+            <button class="seg-btn is-active" data-val="1">T1 小</button>
+            <button class="seg-btn" data-val="2">T2</button>
+            <button class="seg-btn" data-val="3">T3 侵及周围</button>
+            <button class="seg-btn" data-val="4">T4 侵犯邻近器官</button>
+          </div>
+        </div>
+        <div class="tnm-group">
+          <span class="tnm-label">N · 淋巴结</span>
+          <div class="seg" data-group="N">
+            <button class="seg-btn is-active" data-val="0">N0 无</button>
+            <button class="seg-btn" data-val="1">N1</button>
+            <button class="seg-btn" data-val="2">N2 多个</button>
+          </div>
+        </div>
+        <div class="tnm-group">
+          <span class="tnm-label">M · 远处转移</span>
+          <div class="seg" data-group="M">
+            <button class="seg-btn is-active" data-val="0">M0 无</button>
+            <button class="seg-btn" data-val="1">M1 有</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tnm-out" id="tnm-out" aria-live="polite">
+        <div class="tnm-stage"><span>T1</span><span>N0</span><span>M0</span><b>I 期</b></div>
+        <p class="tnm-advice">以根治为目标：局部治疗为主，手术切除是早期实体瘤最有效的根治方式。</p>
+        <p class="tnm-info"><b>信息学能插在哪：</b>把病灶在既有影像里标出来（机会性筛查）、把切缘判断交给术中影像，减少「该切没切到」。</p>
+      </div>
+      <p class="tnm-note">简化示意：真实分期按癌种与病理结果判定，这里只演示 T / N / M 与分期的逻辑关系。</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 治疗路径 ============ -->
+  <section class="section" id="pipeline">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>治疗路径：三个阶段，三种逻辑</h2>
+      <p class="sec-lead">分期决定了目标：是根治、是争取根治，还是把病变成可长期共存的慢性病。</p>
+    </div>
+
+    <div class="pipe" data-reveal>
+      <article class="pipe-card">
+        <span class="pipe-tag">早期 · I 期 / 部分 II 期</span>
+        <h3>以根治为目标</h3>
+        <p>局部治疗为主。手术切除是早期实体瘤最有效的根治方式；若尚未累及淋巴结与远处器官，手术有机会治愈。</p>
+        <div class="pipe-bar"><i style="--w: 88%"></i></div>
+        <small>主要手段 · 手术切除</small>
+      </article>
+      <article class="pipe-card">
+        <span class="pipe-tag">局部晚期 · 部分 II 期 / III 期</span>
+        <h3>多学科协作，争取根治</h3>
+        <p>新辅助治疗 + 手术：术前先做化疗、放疗或靶向 / 免疫治疗，目的是缩小肿瘤、清除微转移灶，为成功手术创造条件——但手术仍是核心。</p>
+        <div class="pipe-bar"><i style="--w: 66%"></i></div>
+        <small>主要手段 · 新辅助 + 手术</small>
+      </article>
+      <article class="pipe-card">
+        <span class="pipe-tag">晚期 / 转移性 · IV 期</span>
+        <h3>全身治疗，追求长期控制</h3>
+        <p>此阶段的主力是全身性治疗：靶向治疗、免疫治疗、化疗、抗体偶联药物（ADC）。目标从“清除”转为“把病压成慢性病”。</p>
+        <div class="pipe-bar"><i style="--w: 44%"></i></div>
+        <small>主要手段 · 全身性治疗</small>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 03 三个切口 ============ -->
+  <section class="section" id="screening">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>切口一：筛查 —— 用已有的片子，找没看过的东西</h2>
+      <p class="sec-lead">
+        筛查的核心矛盾是“有效手段往往有创、昂贵或依从性低”：胃镜要插管，增强 CT 有造影剂与费用门槛。
+        医学信息学的第一条思路很朴素——<strong>已经拍好的平扫 CT 里，还有没被读出来的信息。</strong>
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card" data-reveal>
+        <header><span class="card-id">GRAPE</span><span class="card-org">浙江省肿瘤医院</span></header>
+        <h3>胃癌 · 平扫 CT 机会性筛查</h3>
+        <p>基于常规腹部平扫 CT 识别胃部细微病变，30 余万人前瞻性验证：提示高危者接受胃镜后，胃癌检出率 21%，其中超四成为早期胃癌。<sup class="cite" data-ref="2">[2]</sup></p>
+        <ul class="metrics">
+          <li><b>30<em>万+</em></b><span>前瞻性验证人群</span></li>
+          <li><b>21<em>%</em></b><span>高危者检出率</span></li>
+          <li><b>40<em>%+</em></b><span>检出中早期占比</span></li>
+        </ul>
+      </article>
+
+      <article class="card" data-reveal>
+        <header><span class="card-id">OLIVE</span><span class="card-org">同一团队 · 泛癌</span></header>
+        <h3>六癌同片：一次平扫 CT 评估多个部位</h3>
+        <p>在同一张平扫 CT 上同步评估胃癌、肝癌、胰腺癌、肠癌、肾癌、膀胱癌 6 类肿瘤风险——把“一次检查”的信息量再放大一轮。<sup class="cite" data-ref="3">[3]</sup></p>
+        <div class="chips">
+          <button class="chip" data-organ="stomach">胃</button>
+          <button class="chip" data-organ="liver">肝</button>
+          <button class="chip" data-organ="pancreas">胰腺</button>
+          <button class="chip" data-organ="colon">肠</button>
+          <button class="chip" data-organ="kidney">肾</button>
+          <button class="chip" data-organ="bladder">膀胱</button>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <header><span class="card-id">PANDA</span><span class="card-org">上海长海医院</span></header>
+        <h3>胰腺癌 · 最难的早筛之一</h3>
+        <p>同样走“平扫 CT + AI”的路径，在平扫 CT 上检测早期胰腺癌。多中心研究显示：敏感性 92.9%，特异性 99.9%。<sup class="cite" data-ref="2">[2]</sup></p>
+        <div class="gauge-row">
+          <div class="gauge"><span class="gauge-label">敏感性</span><b>92.9%</b><div class="gauge-track"><i style="--w: 92.9%"></i></div></div>
+          <div class="gauge"><span class="gauge-label">特异性</span><b>99.9%</b><div class="gauge-track"><i style="--w: 99.9%"></i></div></div>
+        </div>
+      </article>
+    </div>
+
+    <!-- 六癌同片可视化 -->
+    <div class="organ-map" data-reveal>
+      <div class="organ-visual">
+        <svg viewBox="0 0 420 300" role="img" aria-label="腹部横断面示意：一次平扫 CT 可评估六个部位">
+          <ellipse cx="210" cy="150" rx="176" ry="126" fill="rgba(148,197,255,.05)" stroke="rgba(255,255,255,.14)" />
+          <ellipse cx="210" cy="150" rx="176" ry="126" fill="none" stroke="rgba(45,212,191,.16)" stroke-dasharray="4 8" />
+          <ellipse class="organ-shape" data-organ="liver" cx="146" cy="112" rx="58" ry="38" />
+          <ellipse class="organ-shape" data-organ="stomach" cx="236" cy="120" rx="40" ry="28" />
+          <ellipse class="organ-shape" data-organ="pancreas" cx="210" cy="158" rx="48" ry="14" />
+          <ellipse class="organ-shape" data-organ="kidney" cx="292" cy="168" rx="24" ry="34" />
+          <ellipse class="organ-shape" data-organ="colon" cx="150" cy="196" rx="52" ry="24" />
+          <ellipse class="organ-shape" data-organ="bladder" cx="212" cy="238" rx="24" ry="18" />
+          <g class="organ-labels" aria-hidden="true">
+            <text x="146" y="116">肝</text>
+            <text x="236" y="124">胃</text>
+            <text x="210" y="161">胰腺</text>
+            <text x="292" y="172">肾</text>
+            <text x="150" y="200">肠</text>
+            <text x="212" y="242">膀胱</text>
+          </g>
+          <circle cx="210" cy="150" r="150" fill="none" stroke="rgba(255,255,255,.06)" />
+        </svg>
+        <div class="organ-legend">示意图，非真实解剖比例 · 悬停或点按任一器官</div>
+      </div>
+      <div class="organ-panel" id="organ-panel" aria-live="polite">
+        <span class="organ-kicker">OLIVE · 一次扫描，六个部位</span>
+        <h4>同一张平扫 CT 能读出什么</h4>
+        <p>各器官的纹理、密度、边界都可以被模型再读一遍——筛查的边际成本因此接近零。</p>
+        <ul class="organ-facts">
+          <li><b>胃</b>GRAPE：30 万+ 人验证，高危者检出率 21%</li>
+          <li><b>胰腺</b>PANDA：敏感性 92.9%，特异性 99.9%</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note" data-reveal>
+      这组数字真正的意义不在“AI 比医生强”，而在成本结构：<strong>不新增检查、不新增辐射、不新增费用</strong>，
+      只对已经存在的影像做一次再分析。筛查的经济学，往往决定了它能不能铺开。
+    </p>
+  </section>
+
+  <!-- ============ 手术 ============ -->
+  <section class="section" id="surgery">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>切口二：手术 —— 补上肉眼与触觉的缺口</h2>
+      <p class="sec-lead">
+        腔镜和机器人手术里，医生失去了直接的触觉反馈，只剩下二维或三维的影像。
+        AI 在这里要做的，是把“经验性的手感”翻译成“可显示的安全线”。
+      </p>
+    </div>
+
+    <div class="split">
+      <div class="split-visual" data-reveal>
+        <svg viewBox="0 0 320 240" role="img" aria-label="手术安全平面示意：脂肪层、腺体层与 AI 标出的分离平面">
+          <defs>
+            <linearGradient id="gFat" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffd166" stop-opacity=".55" />
+              <stop offset="100%" stop-color="#ffb703" stop-opacity=".25" />
+            </linearGradient>
+            <linearGradient id="gGland" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7dd3fc" stop-opacity=".45" />
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity=".2" />
+            </linearGradient>
+          </defs>
+          <rect x="18" y="30" width="284" height="72" rx="10" fill="url(#gFat)" />
+          <rect x="18" y="138" width="284" height="72" rx="10" fill="url(#gGland)" />
+          <text x="28" y="22" fill="currentColor" opacity=".6" font-size="11">皮下脂肪</text>
+          <text x="28" y="230" fill="currentColor" opacity=".6" font-size="11">腺体组织</text>
+          <path class="safe-line" d="M18 120 H302" />
+          <text x="210" y="113" fill="#2dd4bf" font-size="11">AI 安全平面</text>
+          <circle class="pulse-dot" cx="150" cy="120" r="4" fill="#2dd4bf" />
+        </svg>
+        <div class="split-cap">示意，非真实解剖比例</div>
+      </div>
+
+      <div class="split-text">
+        <div class="num-row" data-reveal>
+          <div><b class="count" data-to="70.8" data-decimals="1" data-suffix="%">0</b><span>外部验证 Dice 系数<sup class="cite" data-ref="3">[3]</sup><br /><i>识别分离平面与标注的重合度</i></span></div>
+          <div><b class="count" data-to="96.8" data-decimals="1" data-suffix="%">0</b><span>特异性<sup class="cite" data-ref="3">[3]</sup><br /><i>机器人辅助保乳头乳腺切除术研究</i></span></div>
+        </div>
+        <p data-reveal>
+          这类研究的意义是：在没有触觉反馈的机器人手术中，给医生一条视觉层面的“安全线”。
+          Dice 70.8% 意味着它还不是一条可以直接下刀的线，但足以当作第二个声音。
+        </p>
+        <ul class="bullets" data-reveal>
+          <li><b>切缘评估</b>：范德堡大学在研的头戴式增强现实系统，目标是在患者仍躺在手术台上时实时检测切缘、用全息叠加标出需要进一步处理的区域，减少切缘阳性导致的二次手术。</li>
+          <li><b>淋巴结保护</b>：胃癌外科综述指出，术中 AI 结合吲哚菁绿荧光导航与三维重建，可以在根治性手术的同时，为肿瘤引流淋巴结的功能性保护提供新路径。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 放疗 ============ -->
+  <section class="section" id="radio">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>切口三：放疗 —— 信息学介入最深的领域</h2>
+      <p class="sec-lead">
+        放疗计划本身就是一个计算密集型过程：CT 模拟定位、靶区勾画、剂量优化、验证、复核。
+        传统流程从模拟到首次治疗常需数天到数周——而这段时间里，患者的解剖结构可能已经变了。
+      </p>
+    </div>
+
+    <div class="flow" data-reveal>
+      <div class="flow-head">
+        <span>传统流程</span><span class="flow-tag">数天 ~ 数周</span>
+      </div>
+      <div class="flow-track">
+        <i style="--w: 100%" class="slow"></i>
+      </div>
+      <ol class="flow-steps">
+        <li>CT 模拟定位</li><li>靶区勾画</li><li>计划设计</li><li>物理验证</li><li>首次治疗</li>
+      </ol>
+    </div>
+
+    <div class="flow flow--ai" data-reveal>
+      <div class="flow-head">
+        <span>All-in-One · 深度学习工作流</span><span class="flow-tag accent">24.7 分钟<sup class="cite" data-ref="4">[4]</sup></span>
+      </div>
+      <div class="flow-track">
+        <i style="--w: 18%" class="fast"></i>
+      </div>
+      <ol class="flow-steps">
+        <li>自动勾画</li><li>剂量预测</li><li>自动计划</li><li>人工复核</li>
+      </ol>
+    </div>
+
+    <div class="cards cards--tight">
+      <article class="card" data-reveal>
+        <header><span class="card-id">All-in-One</span><span class="card-org">乳腺癌放疗</span></header>
+        <p>从模拟到治疗的平均时间压缩至 <b>24.7 分钟</b>，且 AI 生成计划的剂量学一致性优于人工计划。<sup class="cite" data-ref="4">[4]</sup></p>
+      </article>
+      <article class="card" data-reveal>
+        <header><span class="card-id">剂量学</span><span class="card-org">左侧乳腺癌</span></header>
+        <p>同侧肺 <b>V4Gy 从 40.2% 降至 33.3%</b>——同样的靶区覆盖，更少的正常组织受量。<sup class="cite" data-ref="4">[4]</sup></p>
+        <div class="compare">
+          <div class="compare-row"><span>人工计划</span><i style="--w: 40.2%"></i><b>40.2%</b></div>
+          <div class="compare-row"><span>AI 计划</span><i class="hi" style="--w: 33.3%"></i><b>33.3%</b></div>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <header><span class="card-id">头颈部</span><span class="card-org">多中心评估</span></header>
+        <p>规划 AI 正推进“<b>5 分钟内生成可执行计划</b>”，多中心评估中超过 <b>80%</b> 的 AI 计划满足机构临床标准。<sup class="cite" data-ref="4">[4]</sup></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 06 临床路径 ============ -->
+  <section class="section" id="journey">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>把它串起来：一位患者的路径</h2>
+      <p class="sec-lead">
+        前面三个切口，放进真实流程里是连着的。下面是一条<strong>虚构的路径</strong>，用来看每一步信息学介入在哪、替谁省了什么。
+      </p>
+    </div>
+
+    <ol class="journey" id="journey-list">
+      <li class="j-item is-open">
+        <button class="j-head" aria-expanded="true">
+          <span class="j-no">01</span>
+          <span class="j-title">体检：一次腹部平扫 CT</span>
+          <span class="j-meta">因别的症状拍的，没有造影剂</span>
+        </button>
+        <div class="j-body">
+          <p>他本来只是查胆结石。片子按常规出报告，胃壁那一处增厚没有被特别提起——在平扫 CT 上，它太不显眼了。</p>
+          <p class="j-info"><b>这一步：</b>还是传统影像流程，信息学还没上场。</p>
+        </div>
+      </li>
+
+      <li class="j-item">
+        <button class="j-head" aria-expanded="false">
+          <span class="j-no">02</span>
+          <span class="j-title">AI 二次分析：同一张片子被再读一遍</span>
+          <span class="j-meta">机会性筛查 · 不新增检查</span>
+        </button>
+        <div class="j-body">
+          <p>医院的筛查模型在后台对这张平扫 CT 跑了一遍，胃部区域被判为高危，提示做胃镜。</p>
+          <p class="j-info"><b>省下的是：</b>一次主动检查的门槛。他没多花钱、没多吃辐射，只是片子被多看了一眼。</p>
+        </div>
+      </li>
+
+      <li class="j-item">
+        <button class="j-head" aria-expanded="false">
+          <span class="j-no">03</span>
+          <span class="j-title">胃镜 + 病理：确诊，尚属早期</span>
+          <span class="j-meta">仍是金标准</span>
+        </button>
+        <div class="j-body">
+          <p>胃镜看到病灶并取活检，病理确认。影像模型只负责“提醒”，确诊这件事仍然只能由病理做。</p>
+          <p class="j-info"><b>边界：</b>AI 提高的是“被检查到的概率”，不是“诊断”。</p>
+        </div>
+      </li>
+
+      <li class="j-item">
+        <button class="j-head" aria-expanded="false">
+          <span class="j-no">04</span>
+          <span class="j-title">MDT：分期与方案</span>
+          <span class="j-meta">影像 + 病理 + 外科 + 肿瘤内科</span>
+        </button>
+        <div class="j-body">
+          <p>按 TNM 分期，若属局部晚期，会先做新辅助治疗：缩小肿瘤、清掉看不见的微转移灶，再评估手术。</p>
+          <p class="j-info"><b>信息学在这里：</b>把多次影像对齐、量化肿瘤体积变化，让“有没有缩”从感觉变成数字。</p>
+        </div>
+      </li>
+
+      <li class="j-item">
+        <button class="j-head" aria-expanded="false">
+          <span class="j-no">05</span>
+          <span class="j-title">手术：安全平面与切缘</span>
+          <span class="j-meta">机器人 / 腔镜 · 没有触觉反馈</span>
+        </button>
+        <div class="j-body">
+          <p>术中 AI 标出组织之间的分离平面供医生参考；切缘若有疑问，增强现实系统把可疑区域叠加在视野里。</p>
+          <p class="j-info"><b>省下的是：</b>一次“切缘阳性 → 二次手术”的风险。</p>
+        </div>
+      </li>
+
+      <li class="j-item">
+        <button class="j-head" aria-expanded="false">
+          <span class="j-no">06</span>
+          <span class="j-title">放疗：计划从几天压到几十分钟</span>
+          <span class="j-meta">All-in-One 工作流</span>
+        </button>
+        <div class="j-body">
+          <p>自动勾画靶区、预测剂量、生成计划，医生复核。原本几天到几周的等待，被压到一次就诊内完成。</p>
+          <p class="j-info"><b>为什么重要：</b>等待期间解剖结构会变，计划越晚做，越可能对不上。</p>
+        </div>
+      </li>
+
+      <li class="j-item">
+        <button class="j-head" aria-expanded="false">
+          <span class="j-no">07</span>
+          <span class="j-title">随访：把“复查”变成数据流</span>
+          <span class="j-meta">长期 · 每三个月</span>
+        </button>
+        <div class="j-body">
+          <p>每次复查的影像、肿瘤标志物、体重与症状都被记录，前后对比由系统提示“这一处和上次不一样”。</p>
+          <p class="j-info"><b>真正的价值：</b>把“凭记忆对比”换成“可回溯的差异”。</p>
+        </div>
+      </li>
+    </ol>
+
+    <p class="note" data-reveal>这条路径是虚构的叙述，用来把技术放回流程里；具体诊疗请以临床指南与医生判断为准。</p>
+  </section>
+
+  <!-- ============ 边界 ============ -->
+  <section class="section" id="limits">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <h2>还没解决的：三道边界</h2>
+      <p class="sec-lead">把成绩讲完，得把账也算清。这三件事决定了上面的数字能不能变成日常。</p>
+    </div>
+
+    <div class="limits">
+      <article data-reveal>
+        <span class="limit-no">01</span>
+        <h3>泛化</h3>
+        <p>一个中心训练的模型，换一家医院、换一台 CT、换一种扫描协议，性能可能显著下降。多中心外部验证不是加分项，是入场券。</p>
+      </article>
+      <article data-reveal>
+        <span class="limit-no">02</span>
+        <h3>可解释与责任</h3>
+        <p>“模型认为高危”不足以让医生签字。它必须能指出看的是哪块区域、依据什么；出了错，责任仍在医生与机构，这决定了它只能做“第二意见”。</p>
+      </article>
+      <article data-reveal>
+        <span class="limit-no">03</span>
+        <h3>数据与公平</h3>
+        <p>训练数据来自谁，模型就偏向谁。年龄、性别、地域、设备分布不均，会让“平均性能”掩盖掉某一群人的失效。</p>
+      </article>
+    </div>
+
+    <blockquote class="quote" data-reveal>
+      医学信息学改变的不是“能不能治”，<br />
+      而是<strong>“什么时候被发现、以多准的方式被处理”</strong>。
+      这两件事，恰好是预后差异最大的两个变量。
+    </blockquote>
+  </section>
+
+  <!-- ============================== 08 一次决定 ============================== -->
+  <section class="section" id="sandbox">
+    <div class="sec-head" data-reveal>
+      <span class="sec-no">08</span>
+      <h2 class="sec-title">一次决定：从咳嗽到手术</h2>
+      <p class="sec-lead">
+        下面是一位 55 岁男性的半年。你替他做选择，页面替你算账：
+        <strong>多花了几天、多少钱、踩了哪个坑</strong>。
+        这是教学模拟，不是诊疗建议——真实情况请交给医生。
+      </p>
+      <p class="sec-note">影像示意图为自绘 SVG（非真实影像、不按解剖比例）。想看真实影像，可到
+        <a href="https://openi.nlm.nih.gov/" target="_blank" rel="noopener">Open-i</a>（NIH 公开文献图库）或
+        <a href="https://www.cancerimagingarchive.net/collection/lidc-idri/" target="_blank" rel="noopener">LIDC-IDRI</a>（公开肺癌 CT 数据集）查看，使用时请遵守各自的许可条款。
+      </p>
+    </div>
+
+    <div class="case-wrap" data-reveal>
+      <aside class="case-ledger" aria-label="决策账本">
+        <div class="cl-row"><span>已过去</span><b id="cs-days">0</b><i>天</i></div>
+        <div class="cl-row"><span>已花费</span><b id="cs-cost">0</b><i>元</i></div>
+        <div class="cl-row"><span>当前进度</span><b id="cs-step">—</b></div>
+        <div class="cl-flags" id="cs-flags"></div>
+        <p class="cl-hint">按 <kbd>1</kbd>–<kbd>4</kbd> 选择，<kbd>R</kbd> 重来</p>
+      </aside>
+
+      <div class="case-stage" id="case-stage" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============================== 09 写给诊室外的人 ============================== -->
+  <section class="section" id="tools">
+    <div class="sec-head" data-reveal>
+      <span class="sec-no">09</span>
+      <h2 class="sec-title">写给诊室外的人</h2>
+      <p class="sec-lead">
+        上面讲的是“医学信息学能做什么”。这一节反过来：<strong>你在生活里会遇到什么</strong>。
+        两个小工具，一个回答“我要不要查、查什么”，一个回答“什么时候复查、查哪些项”。
+      </p>
+    </div>
+
+    <!-- 筛查建议器 -->
+        <div class="pathway" id="pathway" data-reveal>
+      <p class="pathway-q">你现在在哪一步？选一条，页面只留这条路用得上的东西。</p>
+      <div class="pathway-btns">
+        <button class="pw-btn" type="button" data-path="checkup"><b>体检报告有异常</b><span>看不懂、要不要复查</span></button>
+        <button class="pw-btn" type="button" data-path="dx"><b>刚确诊</b><span>分期、怎么治、该问什么</span></button>
+        <button class="pw-btn" type="button" data-path="followup"><b>术后随访中</b><span>什么时候查、和上次比</span></button>
+        <button class="pw-btn pw-all" type="button" data-path="all"><b>全部工具</b><span>按顺序自己翻</span></button>
+      </div>
+    </div>
+
+<div class="tool" id="triage" data-reveal>
+      <div class="tool-head">
+        <h3>筛查建议器</h3>
+        <p class="tool-sub">按年龄、性别、吸烟史、家族史做分层，给出“该不该查、查什么、多久一次”。不做诊断。</p>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>年龄</span>
+          <input type="number" id="tr-age" min="18" max="90" step="1" value="45" inputmode="numeric" />
+        </label>
+        <label class="field">
+          <span>性别</span>
+          <select id="tr-sex">
+            <option value="male">男</option>
+            <option value="female" selected>女</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>吸烟</span>
+          <select id="tr-smoke">
+            <option value="0">不吸</option>
+            <option value="1">吸 / 戒烟不足 15 年</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>直系亲属病史</span>
+          <select id="tr-fam">
+            <option value="no">无</option>
+            <option value="yes">有（肠、肺、乳腺、胃、肝之一）</option>
+            <option value="unknown">不确定</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>饮酒</span>
+          <select id="tr-drink">
+            <option value="0">不喝 / 偶尔</option>
+            <option value="1">经常（每周多次）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>半年内体重</span>
+          <select id="tr-weight">
+            <option value="0">基本没变</option>
+            <option value="1">不明原因下降 5% 以上</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>职业 / 粉尘暴露</span>
+          <select id="tr-expo">
+            <option value="0">无</option>
+            <option value="1">长期接触粉尘、石棉、油烟等</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>上次体检</span>
+          <select id="tr-last">
+            <option value="none">没做过 / 记不清</option>
+            <option value="normal">做过，无明显异常</option>
+            <option value="abnormal">做过，有异常项待复查</option>
+          </select>
+        </label>
+        <label class="field field-wide">
+          <span>既往情况（可多选）</span>
+          <span class="checks">
+            <label><input type="checkbox" id="tr-hp" /> 幽门螺杆菌阳性 / 慢性胃炎</label>
+            <label><input type="checkbox" id="tr-hbv" /> 乙肝 / 丙肝 / 肝硬化</label>
+            <label><input type="checkbox" id="tr-polyp" /> 肠息肉病史</label>
+            <label><input type="checkbox" id="tr-symp" /> 近三个月有异常症状（便血、消瘦、持续咳嗽等）</label>
+          </span>
+        </label>
+      </div>
+
+      <div class="tr-actions">
+        <button class="btn-primary" id="tr-build" type="button">生成就诊清单</button>
+        <span class="tr-hint">把上面填的信息整理成一页 A4，可以打印或存成 PDF 带去门诊</span>
+      </div>
+
+      <div class="tool-out" id="tr-out" aria-live="polite"></div>
+      <p class="disclaimer">依据：国家癌症中心及主要学会筛查共识的通俗转述。具体项目、间隔与是否做，以门诊医生判断为准。</p>
+
+      <div class="notnow" id="tr-notnow"></div>
+      <div class="plan3" id="tr-plan"></div>
+    </div>
+
+    <!-- 复查日历 -->
+    <div class="tool" id="archive" data-reveal>
+      <div class="tool-head">
+        <h3>我的档案</h3>
+        <p class="tool-sub">把生成的清单存一份在本机。复诊前翻出来，看上次问了什么、这次该补什么。</p>
+      </div>
+      <div class="arc-bar">
+        <button class="btn-primary" id="arc-save" type="button">保存当前清单</button>
+        <span class="arc-tip" id="arc-tip">先在上面的建议器里生成清单，再点保存</span>
+      </div>
+      <ol class="arc-list" id="arc-list"></ol>
+      <p class="disclaimer">档案只存这台设备（localStorage），不上传、不同步；换浏览器或清缓存会丢。</p>
+    </div>
+
+    <!-- 趋势卡 -->
+    <div class="tool" id="trend" data-reveal>
+      <div class="tool-head">
+        <h3>趋势卡</h3>
+        <p class="tool-sub">同一个指标的多次数值，看的是斜率，不是单点。选指标、填「日期 + 数值」，画一条小折线。</p>
+      </div>
+      <div class="trend-bar">
+        <label class="field field-inline">
+          <span>指标</span>
+          <select id="tn-metric">
+            <option>结节最大径（mm）</option>
+            <option>CEA（ng/mL）</option>
+            <option>AFP（ng/mL）</option>
+            <option>CA19-9（U/mL）</option>
+          </select>
+        </label>
+        <button class="btn-ghost" id="tn-add" type="button">添加一次记录</button>
+        <button class="btn-ghost" id="tn-clear" type="button">清空该指标</button>
+      </div>
+      <div class="tn-rows" id="tn-rows"></div>
+      <div class="tn-chart" id="tn-chart"></div>
+      <p class="disclaimer">趋势卡只做记录与画线，不判断「涨了就是恶化」——同一指标受检测方法、机器、当天状态影响，判读请交给医生。</p>
+    </div>
+
+<div class="tool" id="compare" data-reveal>
+      <div class="tool-head">
+        <h3>报告对比器</h3>
+        <p class="tool-sub">把两次检查报告的<strong>文字</strong>贴进来（比如两次 CT），自动找出尺寸、数量和描述上的变化。只比文字，不碰影像，也不做判断。</p>
+      </div>
+
+      <div class="cmp-grid">
+        <label class="field">
+          <span>上一次报告</span>
+          <textarea id="cmp-a" rows="7" placeholder="粘贴上一次的报告文字，例如：&#10;右肺上叶见磨玻璃结节，直径约 6 mm，边界清。&#10;纵隔未见肿大淋巴结。"></textarea>
+        </label>
+        <label class="field">
+          <span>这一次报告</span>
+          <textarea id="cmp-b" rows="7" placeholder="粘贴这一次的报告文字，例如：&#10;右肺上叶见磨玻璃结节，直径约 8 mm，边界清。&#10;纵隔未见肿大淋巴结。"></textarea>
+        </label>
+      </div>
+
+      <div class="cmp-actions">
+        <button class="btn-primary" id="cmp-run" type="button">对比</button>
+        <button class="btn-ghost" id="cmp-clear" type="button">清空</button>
+        <span class="cl-print-tip">本机处理，不联网、不上传</span>
+      </div>
+
+      <div id="cmp-out" class="cmp-out" aria-live="polite"></div>
+      <p class="disclaimer">只做文本比对：报告里没写的、影像上才看得见的，这里都不会知道。结论请以影像科与主治医生为准。</p>
+    </div>
+
+    <div class="tool" id="followup" data-reveal>
+      <div class="tool-head">
+        <h3>复查日历</h3>
+        <p class="tool-sub">按分期与治疗方式生成一份随访节奏，勾掉已完成的项。记录存在本机，不上传。</p>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>分期</span>
+          <select id="fu-stage">
+            <option value="I">I 期</option>
+            <option value="II" selected>II 期</option>
+            <option value="III">III 期</option>
+            <option value="IV">IV 期</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>主要治疗</span>
+          <select id="fu-treat">
+            <option value="surgery" selected>手术切除</option>
+            <option value="radio">放疗 / 放化疗</option>
+            <option value="systemic">全身治疗（靶向 / 免疫 / 化疗）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>已完成随访次数</span>
+          <select id="fu-count">
+            <option value="0" selected>0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="fu-bar">
+        <div class="fu-progress"><i id="fu-meter"></i></div>
+        <span id="fu-meter-text" class="fu-meter-text">0 / 0</span>
+        <button class="btn-ghost" id="fu-ics" type="button">导出到日历</button>
+        <button class="btn-ghost" id="fu-reset" type="button">清空记录</button>
+      </div>
+
+      <ol class="fu-list" id="fu-list"></ol>
+      <p class="disclaimer">随访间隔参考常见实体瘤术后随访惯例（前 2 年 3–6 个月、3–5 年 6–12 个月、5 年后每年）。不同瘤种差异很大，以主管医生方案为准。</p>
+    </div>
+
+
+    <!-- 收益与代价 -->
+    <div class="tool" id="benefit" data-reveal>
+      <div class="tool-head">
+        <h3>筛查的账：收益与代价</h3>
+        <p class="tool-sub">按公开试验的灵敏度 / 特异度反推：每 1000 个「你这样的人」，能检出几个早期癌，同时会出几个假阳性、几个可能被过度诊断。</p>
+      </div>
+      <div class="bn-bar">
+        <label class="field field-inline">
+          <span>人群风险</span>
+          <select id="bn-risk">
+            <option value="low">低（不吸烟、无家族史）</option>
+            <option value="mid" selected>中（吸烟或家族史）</option>
+            <option value="high">高（重度吸烟 + 家族史）</option>
+          </select>
+        </label>
+        <label class="field field-inline">
+          <span>灵敏度 <output id="bn-sens-out">93%</output></span>
+          <input type="range" id="bn-sens" min="70" max="99" value="93" />
+        </label>
+        <label class="field field-inline">
+          <span>特异度 <output id="bn-spec-out">90%</output></span>
+          <input type="range" id="bn-spec" min="70" max="98" value="90" />
+        </label>
+      </div>
+      <div class="bn-chart" id="bn-chart"></div>
+      <p class="bn-note" id="bn-note"></p>
+      <p class="disclaimer">数字按「患病率 × 灵敏度 / 特异度」的简化模型反推，只说明比例关系，不代表任何具体产品与人群。</p>
+    </div>
+
+    <!-- 误读练习 -->
+    <div class="tool" id="quiz" data-reveal>
+      <div class="tool-head">
+        <h3>五个容易读错的句子</h3>
+        <p class="tool-sub">都是报告里真的会出现的写法。先选，再看解释——错一次比读十遍记得牢。</p>
+      </div>
+      <div class="quiz-box" id="quiz-box"></div>
+      <div class="quiz-foot">
+        <span id="quiz-score">0 / 5</span>
+        <button class="btn-ghost" id="quiz-reset" type="button">重做</button>
+      </div>
+    </div>
+
+    <!-- 主诉卡 -->
+    <div class="tool" id="story" data-reveal>
+      <div class="tool-head">
+        <h3>把「我哪儿不舒服」整理成主诉</h3>
+        <p class="tool-sub">用大白话写，工具只做归类：症状、持续多久、什么情况下加重、有没有危险信号。</p>
+      </div>
+      <label class="field field-wide">
+        <span>你的描述</span>
+        <textarea id="st-in" rows="4" placeholder="例如：咳嗽三周了，晚上更厉害，前天痰里带血丝，最近体重也掉了两斤。"></textarea>
+      </label>
+      <div class="st-actions">
+        <button class="btn-primary" id="st-run" type="button">整理成主诉卡</button>
+        <button class="btn-ghost" id="st-copy" type="button">复制文本</button>
+      </div>
+      <div class="st-out" id="st-out"></div>
+      <p class="disclaimer">只把口语整理成医生习惯的字段，不改写、不判断病因，也不替代问诊。</p>
+    </div>
+
+    <!-- 导出与恢复 -->
+    <div class="tool" id="family" data-reveal>
+      <div class="tool-head">
+        <h3>家族史家系图</h3>
+        <p class="tool-sub">把「谁得过什么」画出来，比自己记可靠。画完可以一键填进上面的筛查器。</p>
+      </div>
+      <div class="fam-form">
+        <label class="field">
+          <span>关系</span>
+          <select id="fam-rel"></select>
+        </label>
+        <label class="field">
+          <span>癌种</span>
+          <select id="fam-type"></select>
+        </label>
+        <label class="field">
+          <span>性别</span>
+          <select id="fam-sex"></select>
+        </label>
+        <label class="field">
+          <span>确诊年龄（可空）</span>
+          <input id="fam-age" type="number" min="0" max="110" placeholder="如 52" />
+        </label>
+        <button class="btn-primary" id="fam-add" type="button">加入家系</button>
+        <button class="btn-ghost" id="fam-clear" type="button">清空</button>
+      </div>
+      <div class="fam-canvas" id="fam-canvas"></div>
+      <p class="fam-read" id="fam-read"></p>
+      <div class="fam-actions">
+        <button class="btn-primary" id="fam-apply" type="button">把结论填进筛查器</button>
+        <span class="hint">只存本机，不上传、不诊断。</span>
+      </div>
+    </div>
+
+    <div class="tool" id="diary" data-reveal>
+      <div class="tool-head">
+        <h3>症状日记</h3>
+        <p class="tool-sub">每天记一行，看趋势而不是靠印象。持续两周以上的症状，这里会提醒。</p>
+      </div>
+      <div class="d-rows">
+        <label class="field">
+          <span>日期</span>
+          <input id="d-date" type="date" />
+        </label>
+        <label class="field">
+          <span>症状</span>
+          <select id="d-sym"></select>
+        </label>
+        <label class="field">
+          <span>程度 1–5</span>
+          <input id="d-lv" type="number" min="1" max="5" value="2" />
+        </label>
+        <label class="field">
+          <span>备注（可空）</span>
+          <input id="d-note" type="text" placeholder="如：夜里更明显" />
+        </label>
+      </div>
+      <div class="d-actions">
+        <button class="btn-primary" id="d-add" type="button">记一条</button>
+        <button class="btn-ghost" id="d-clear" type="button">清空</button>
+        <button class="btn-ghost" id="d-to-story" type="button">带进主诉卡</button>
+      </div>
+      <div class="d-chart" id="d-chart"></div>
+      <div class="d-list" id="d-list"></div>
+    </div>
+
+    <div class="tool" id="backup" data-reveal>
+      <div class="tool-head">
+        <h3>数据导出与恢复</h3>
+        <p class="tool-sub">档案、趋势卡、入口选择都存在本机。换浏览器或清缓存前，导出一份 JSON；新设备上导入就回来了。</p>
+      </div>
+      <div class="bk-actions">
+        <button class="btn-primary" id="bk-export" type="button">导出全部数据（JSON）</button>
+        <label class="btn-ghost bk-import">导入
+          <input type="file" id="bk-file" accept="application/json,.json" />
+        </label>
+      </div>
+      <p class="bk-note" id="bk-note">导出文件只在本机生成，不会上传。</p>
+    </div>
+
+<div class="tool evidence" id="evidence" data-reveal>
+      <div class="tool-head">
+        <h3>这些需求是怎么来的</h3>
+        <p class="tool-sub">不是拍脑袋想出来的功能，是从三个具体瞬间倒推的。老师问「需求来源」时，可以照着讲。</p>
+      </div>
+      <div class="ev-grid">
+        <article>
+          <span class="ev-no">A</span>
+          <h4>体检报告看不懂</h4>
+          <p>「肺部结节 6 mm，建议随访」——患者最常见的三个问题：要不要紧、多久查、挂哪科。现有科普不回答「我下一步做什么」。</p>
+        </article>
+        <article>
+          <span class="ev-no">B</span>
+          <h4>复查靠记忆</h4>
+          <p>术后随访 3–6 个月一次，两三年下来几十个节点，靠纸质本子和手机备忘录，容易漏、也说不清「上次查了什么」。</p>
+        </article>
+        <article>
+          <span class="ev-no">C</span>
+          <h4>报告之间没法比</h4>
+          <p>两次报告措辞不同、结构不同，患者得逐字找「这次是大了还是小了」。医生看得懂，患者看不懂。</p>
+        </article>
+      </div>
+      <p class="ev-method">访谈提纲（如果要补一手材料）：最近一次体检异常是什么？当时先做了哪一步？复查有没有漏过？两次报告你会怎么比？</p>
+    </div>
+
+    <div class="tool" id="glossary-card" data-reveal>
+      <div class="glossary" id="glossary">
+      <h3>术语速查</h3>
+      <p class="glossary-sub">点一下，看这个站在说什么。这些词在文中出现过，默认你懂——其实大部分人不懂。</p>
+      <div class="term-chips">
+        <button type="button" class="term-chip" data-term="tnm">TNM 分期</button>
+        <button type="button" class="term-chip" data-term="dice">Dice 系数</button>
+        <button type="button" class="term-chip" data-term="sens">敏感性 / 特异性</button>
+        <button type="button" class="term-chip" data-term="opp">机会性筛查</button>
+        <button type="button" class="term-chip" data-term="neo">新辅助治疗</button>
+        <button type="button" class="term-chip" data-term="allinone">All-in-One</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>资料来源</h4>
+        <div class="ref-cards" id="ref-cards" data-reveal>
+          <noscript>
+            <p class="muted">研究卡需要 JavaScript 渲染；原文链接见页面底部说明。</p>
+          </noscript>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>主题：医学信息学与癌症 · 页面由 哦鲸鲸 设计制作</p>
+        <p class="muted">内容整理自课堂汇报材料与公开文献；研究卡标注了类型（期刊 / 综述 / 报道），二手来源已明示。示意图不用于临床判断。</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="term-pop" id="term-pop" role="dialog" aria-modal="false" hidden></div>
+
+<section class="checklist" id="checklist" hidden aria-label="就诊清单">
+  <div class="cl-inner" id="cl-inner"></div>
+  <div class="cl-actions no-print">
+    <button class="btn-primary" id="cl-print" type="button">打印 / 存 PDF</button>
+    <button class="btn-ghost" id="cl-close" type="button">关闭</button>
+    <span class="cl-print-tip">打印设置里把「页眉和页脚」关掉，出来的就是干净一页</span>
+  </div>
+</section>
+
+<nav class="tabbar" id="tabbar" aria-label="快速入口">
+  <a href="#top" data-tab="top"><span class="tab-ico">◉</span>首页</a>
+  <a href="#triage" data-tab="triage"><span class="tab-ico">◎</span>筛查</a>
+  <a href="#followup" data-tab="followup"><span class="tab-ico">▤</span>随访</a>
+  <a href="#journey" data-tab="journey"><span class="tab-ico">⇢</span>路径</a>
+</nav>
+
+<script src="js/refs.js"></script>
+<script src="js/main.js"></script>
+<script src="js/extra.js"></script>
+<script src="js/extra2.js"></script>
+<script src="js/extra3.js"></script>
+<script src="js/extra4.js"></script>
+  <script src="js/case.js"></script>
+  <script src="js/health.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="肺窗 CT 示意图：右上肺 8 毫米纯磨玻璃结节">
+  <defs>
+    <radialGradient id="ggo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eef3f9" stop-opacity=".9" />
+      <stop offset="45%" stop-color="#b8c3d0" stop-opacity=".55" />
+      <stop offset="100%" stop-color="#b8c3d0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="chest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2027" />
+      <stop offset="100%" stop-color="#12151a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="520" height="420" fill="#05070c" />
+  <ellipse cx="260" cy="212" rx="212" ry="180" fill="url(#chest)" stroke="#2b323b" stroke-width="2" />
+
+  <!-- 肺野 -->
+  <ellipse cx="168" cy="208" rx="82" ry="122" fill="#080a0e" stroke="#3b444f" stroke-width="1.5" />
+  <ellipse cx="352" cy="208" rx="86" ry="126" fill="#080a0e" stroke="#3b444f" stroke-width="1.5" />
+
+  <!-- 纵隔与气管 -->
+  <rect x="238" y="118" width="44" height="188" rx="18" fill="#23282f" stroke="#3b444f" stroke-width="1.5" />
+  <rect x="251" y="118" width="18" height="30" rx="8" fill="#05070c" stroke="#3b444f" stroke-width="1.2" />
+
+  <!-- 胸壁肋骨：只画周边短弧 -->
+  <g stroke="#cfd7e0" stroke-width="8" stroke-linecap="round" opacity=".9" fill="none">
+    <path d="M74 150c-8 26-8 62 0 88" />
+    <path d="M62 176c-6 20-6 48 0 66" />
+    <path d="M446 150c8 26 8 62 0 88" />
+    <path d="M458 176c6 20 6 48 0 66" />
+  </g>
+
+
+  <!-- 血管纹理 -->
+  <g class="vessels" fill="#8f9aa8" opacity=".55">
+    <circle cx="150" cy="170" r="2.4" /><circle cx="176" cy="196" r="2" /><circle cx="142" cy="228" r="2.2" />
+    <circle cx="186" cy="246" r="1.8" /><circle cx="162" cy="132" r="1.6" /><circle cx="196" cy="160" r="1.7" />
+    <circle cx="330" cy="150" r="2.2" /><circle cx="308" cy="196" r="2" /><circle cx="378" cy="214" r="2.4" />
+    <circle cx="336" cy="250" r="1.8" /><circle cx="392" cy="170" r="1.6" /><circle cx="312" cy="132" r="1.7" />
+    <path d="M150 170 176 196M176 196 196 246M330 150 308 196M308 196 336 250" stroke="#8f9aa8" stroke-width="1" opacity=".35" fill="none" />
+  </g>
+
+  <!-- 椎体 -->
+  <circle cx="260" cy="342" r="22" fill="#dbe2ea" />
+  <circle cx="260" cy="342" r="10" fill="#b8c1cb" />
+
+  <!-- 病灶 -->
+  <circle cx="352" cy="182" r="30" fill="url(#ggo)" />
+  <circle cx="352" cy="182" r="16" fill="#c6d0dc" fill-opacity=".6" stroke="#f2f7fd" stroke-width="1.4" stroke-dasharray="3 3" />
+  <g stroke="#2dd4bf" stroke-width="1" opacity=".8">
+    <path d="M352 146v-10M352 218v10M316 182h-10M388 182h10" />
+  </g>
+
+  <text x="356" y="232" fill="#2dd4bf" font-family="'Microsoft YaHei',sans-serif" font-size="13">8 mm</text>
+
+  <!-- 比例尺 -->
+  <g stroke="#6b7787" stroke-width="1.2">
+    <line x1="64" y1="392" x2="144" y2="392" />
+    <line x1="64" y1="386" x2="64" y2="398" />
+    <line x1="104" y1="386" x2="104" y2="398" />
+    <line x1="144" y1="386" x2="144" y2="398" />
+  </g>
+  <text x="64" y="380" fill="#6b7787" font-family="'Microsoft YaHei',sans-serif" font-size="11">0 — 8 mm — 16 mm</text>
+
+  <text x="22" y="34" fill="#8b98a8" font-family="'Microsoft YaHei',sans-serif" font-size="12">肺窗 CT 示意图 · 非真实影像</text>
+  <text x="22" y="52" fill="#5d6773" font-family="'Microsoft YaHei',sans-serif" font-size="11">Schematic only — not a real scan, not to scale</text>
+</svg>

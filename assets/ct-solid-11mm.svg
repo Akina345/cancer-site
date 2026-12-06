@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="肺窗 CT 示意图：右上肺 11 毫米结节，出现实性成分与分叶">
+  <defs>
+    <radialGradient id="ggo2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eef3f9" stop-opacity=".92" />
+      <stop offset="50%" stop-color="#b8c3d0" stop-opacity=".5" />
+      <stop offset="100%" stop-color="#b8c3d0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="chest2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2027" />
+      <stop offset="100%" stop-color="#12151a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="520" height="420" fill="#05070c" />
+  <ellipse cx="260" cy="212" rx="212" ry="180" fill="url(#chest2)" stroke="#2b323b" stroke-width="2" />
+
+  <ellipse cx="168" cy="208" rx="82" ry="122" fill="#080a0e" stroke="#3b444f" stroke-width="1.5" />
+  <ellipse cx="352" cy="208" rx="86" ry="126" fill="#080a0e" stroke="#3b444f" stroke-width="1.5" />
+
+  <rect x="238" y="118" width="44" height="188" rx="18" fill="#23282f" stroke="#3b444f" stroke-width="1.5" />
+  <rect x="251" y="118" width="18" height="30" rx="8" fill="#05070c" stroke="#3b444f" stroke-width="1.2" />
+
+  <g stroke="#cfd7e0" stroke-width="8" stroke-linecap="round" opacity=".9" fill="none">
+    <path d="M74 150c-8 26-8 62 0 88" />
+    <path d="M62 176c-6 20-6 48 0 66" />
+    <path d="M446 150c8 26 8 62 0 88" />
+    <path d="M458 176c6 20 6 48 0 66" />
+  </g>
+
+  <circle cx="260" cy="342" r="22" fill="#dbe2ea" />
+  <circle cx="260" cy="342" r="10" fill="#b8c1cb" />
+
+  <!-- 11mm 混合磨玻璃结节 -->
+  <circle cx="350" cy="182" r="38" fill="url(#ggo2)" />
+  <g stroke="#cdd6e1" stroke-width="1.8" stroke-linecap="round" opacity=".9">
+    <path d="M350 144v-10M350 220v10M304 182h-10M396 182h10" />
+    <path d="M382 150l8-8M318 150l-8-8M382 214l8 8M318 214l-8 8" />
+  </g>
+  <path d="M334 170c3-13 20-19 31-10 12 10 8 28-6 33-14 5-29-4-25-23z" fill="#eef4fb" fill-opacity=".85" />
+  <circle cx="350" cy="182" r="21" fill="none" stroke="#f2f7fd" stroke-width="1.3" stroke-dasharray="3 3" />
+
+  <text x="440" y="252" text-anchor="end" fill="#f08a7a" font-family="'Microsoft YaHei',sans-serif" font-size="13">11 mm · 实性成分</text>
+
+  <g stroke="#6b7787" stroke-width="1.2">
+    <line x1="64" y1="392" x2="144" y2="392" />
+    <line x1="64" y1="386" x2="64" y2="398" />
+    <line x1="104" y1="386" x2="104" y2="398" />
+    <line x1="144" y1="386" x2="144" y2="398" />
+  </g>
+  <text x="64" y="380" fill="#6b7787" font-family="'Microsoft YaHei',sans-serif" font-size="11">0 — 8 mm — 16 mm</text>
+
+  <text x="22" y="34" fill="#8b98a8" font-family="'Microsoft YaHei',sans-serif" font-size="12">肺窗 CT 示意图 · 非真实影像</text>
+  <text x="22" y="52" fill="#5d6773" font-family="'Microsoft YaHei',sans-serif" font-size="11">Schematic only — not a real scan, not to scale</text>
+</svg>

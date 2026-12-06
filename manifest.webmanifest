@@ -1,0 +1,22 @@
+{
+  "name": "医学信息学与癌症 · 诊室外",
+  "short_name": "诊室外",
+  "description": "从一次平扫 CT 到下一次复查：看懂、判断、记住。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#05070c",
+  "theme_color": "#05070c",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "筛查建议", "url": "./index.html#triage" },
+    { "name": "复查日历", "url": "./index.html#followup" },
+    { "name": "患者路径", "url": "./index.html#journey" }
+  ]
+}
